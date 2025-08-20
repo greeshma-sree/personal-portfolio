@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio
+
+    </title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Libertinus+Math&family=Lora:ital,wght@0,400..700;1,400..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="shortcut icon" href="./media/1000_F_403581540_BBh85c7loA3JH56vB5LpfKxKCy7HnYGp-removebg-preview.png"
+        type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Libertinus+Math&family=Lora:ital,wght@0,400..700;1,400..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet">
+    <style>
+        @keyframes moveSide {
+            0% {
+                transform: translateX(0);
+            }
+
+            50% {
+                transform: translateX(30px);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        .animate-move {
+            animation: moveSide 3s ease-in-out infinite;
+        }
+
+        @keyframes slideRight {
+            0% {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .animate-slideRight {
+            animation: slideRight 1.5s ease-out forwards;
+        }
+
+        @keyframes fill {
+            from {
+                width: 0%;
+            }
+
+            to {
+                width: var(--final-width);
+            }
+        }
+
+        .animate-skill {
+            animation: fill 2s ease forwards;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="bg-gray-800">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <img src="./media/1000_F_403581540_BBh85c7loA3JH56vB5LpfKxKCy7HnYGp-removebg-preview.png" alt="Logo"
+                        class="h-12 w-auto">
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden sm:flex sm:space-x-8 items-center">
+                    <a href="./index.html"
+                        class="text-gray-300 hover:text-white px-3 py-2 text-lg font-semibold">Home</a>
+                    <a href="#about" class="text-gray-300 hover:text-white px-3 py-2 text-lg font-semibold">About</a>
+                    <a href="#projects"
+                        class="text-gray-300 hover:text-white px-3 py-2 text-lg font-semibold">Projects</a>
+                    <a href="#skills" class="text-gray-300 hover:text-white px-3 py-2 text-lg font-semibold">Skills</a>
+                    <a href="#contact"
+                        class="text-gray-300 hover:text-white px-3 py-2 text-lg font-semibold">Contact</a>
+                </div>
+
+                <!-- Mobile Hamburger -->
+                <div class="flex items-center sm:hidden">
+                    <button id="menu-btn"
+                        class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
+                        <!-- Icon -->
+                        <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden sm:hidden">
+            <div class="space-y-1 px-2 pt-2 pb-3">
+                <a href="./index.html"
+                    class="block text-gray-300 hover:text-white px-3 py-2 text-base font-medium">Home</a>
+                <a href="#about" class="block text-gray-300 hover:text-white px-3 py-2 text-base font-medium">About</a>
+                <a href="#projects"
+                    class="block text-gray-300 hover:text-white px-3 py-2 text-base font-medium">Projects</a>
+                <a href="#skills"
+                    class="block text-gray-300 hover:text-white px-3 py-2 text-base font-medium">Skills</a>
+                <a href="#contact"
+                    class="block text-gray-300 hover:text-white px-3 py-2 text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+    <header id="home" class="bg-zinc-950 w-full min-h-screen flex items-center">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-7xl mx-auto px-6 py-12">
+
+            <!-- Text Section -->
+            <div class="flex flex-col justify-center space-y-6 text-center md:text-left">
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white">
+                    I'M <span class="italic text-blue-600">GREESHMA JAYAN</span>
+                </h1>
+                <p class="text-base sm:text-lg text-gray-300 font-serif">
+                    A passionate Web Developer
+                </p>
+
+                <a href="./media/GREESHMAJAYAN.pdf" download
+                    class="inline-block mx-auto md:mx-0 text-white bg-gradient-to-r from-cyan-400 via-cyan-500 to-cyan-600 hover:from-cyan-500 hover:to-cyan-700 focus:ring-4 focus:outline-none focus:ring-cyan-300 font-medium rounded-lg px-6 py-3 text-lg shadow-lg transition-all duration-300">
+                    Download CV
+                </a>
+            </div>
+
+            <!-- Image Section -->
+            <div class="flex justify-center items-center">
+                <img src="./media/me.jpg" alt="Greeshma Jayan"
+                    class="rounded-full object-cover w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 shadow-lg">
+            </div>
+
+        </div>
+    </header>
+
+    <section id="about" class="bg-zinc-950 py-16">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+            <!-- Text Section -->
+            <div>
+                <h3 class="text-blue-600 text-3xl md:text-4xl font-bold mb-6 text-center md:text-left">ABOUT ME</h3>
+                <p class="text-gray-200 text-base md:text-lg leading-relaxed text-justify">
+                    Hi, I'm Greeshma. I hold a Master’s degree in Computer Applications (MCA) and
+                    began my career as a Junior Software Engineer in a private company. After taking a career break to
+                    focus on
+                    personal priorities, I reignited my passion for technology and development by joining Luminar
+                    Technolab,
+                    where I’m currently working as a MEARN Stack Intern.
+                    <br><br>
+                    I'm committed to continuous learning and hands-on experience in full-stack development,
+                    particularly with MongoDB, Express.js, Angular, React, and Node.js. I enjoy solving problems,
+                    building
+                    responsive web applications, and staying updated with the latest in tech.
+                    <br><br>
+                    This new chapter in my career reflects my resilience, adaptability, and determination to grow in
+                    the software development field. I’m excited about opportunities where I can apply my skills,
+                    contribute to real-world projects, and continue evolving as a developer.
+                </p>
+            </div>
+
+            <!-- Image Section -->
+            <div class="flex justify-center md:justify-end">
+                <img src="https://img.freepik.com/premium-vector/caucasian-female-software-developer-her-40s-debugging-program_1238364-89122.jpg?semt=ais_hybrid&w=740&q=80"
+                    alt="Greeshma Jayan"
+                    class="rounded-full w-56 h-56 sm:w-64 sm:h-64 md:w-80 md:h-80 object-cover shadow-lg transition-transform duration-500 hover:scale-110">
+            </div>
+
+        </div>
+    </section>
+
+   <section id="projects" class="bg-zinc-950 py-16">
+  <div class="max-w-7xl mx-auto px-6">
+    
+    <!-- Section Title -->
+    <h1 class="text-blue-600 text-center text-4xl font-bold mb-12">MY WORK</h1>
+
+    <!-- Responsive Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- Project 1 -->
+      <div class="bg-white border border-gray-200 rounded-lg shadow-lg dark:bg-gray-800 dark:border-gray-700 overflow-hidden transition-transform duration-500 hover:scale-105">
+        <a href="#">
+          <img class="w-full h-48 object-cover" src="./media/shoe website.png" alt="Shoe Website" />
+        </a>
+        <div class="p-6">
+          <h5 class="mb-2 text-2xl font-bold text-gray-900 dark:text-white">Online Shoe Website</h5>
+          <p class="mb-4 text-gray-700 dark:text-gray-400">
+            Online shoe website for easy shopping. Built using <b>HTML only</b>.
+          </p>
+          <a href="#" class="inline-block px-4 py-2 text-sm font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800">
+            HTML
+          </a>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="bg-white border border-gray-200 rounded-lg shadow-lg dark:bg-gray-800 dark:border-gray-700 overflow-hidden transition-transform duration-500 hover:scale-105">
+        <a href="#">
+          <img class="w-full h-48 object-cover" src="./media/event managment.png" alt="Event Management Website" />
+        </a>
+        <div class="p-6">
+          <h5 class="mb-2 text-2xl font-bold text-gray-900 dark:text-white">Event Management Website</h5>
+          <p class="mb-4 text-gray-700 dark:text-gray-400">
+            A comprehensive wedding event management platform designed to make your special day memorable.
+          </p>
+          <div class="space-x-2">
+            <a href="#" class="inline-block px-4 py-2 text-sm font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800">HTML</a>
+            <a href="#" class="inline-block px-4 py-2 text-sm font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800">Bootstrap</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="bg-white border border-gray-200 rounded-lg shadow-lg dark:bg-gray-800 dark:border-gray-700 overflow-hidden transition-transform duration-500 hover:scale-105">
+        <a href="#">
+          <img class="w-full h-48 object-cover" src="./media/Resturant website.png" alt="Restaurant Website" />
+        </a>
+        <div class="p-6">
+          <h5 class="mb-2 text-2xl font-bold text-gray-900 dark:text-white">Restaurant Website</h5>
+          <p class="mb-4 text-gray-700 dark:text-gray-400">
+            Online platform for ordering food. Includes menu card, contact details, and gallery.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <a href="#" class="px-4 py-2 text-sm font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800">HTML</a>
+            <a href="#" class="px-4 py-2 text-sm font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800">CSS</a>
+            <a href="#" class="px-4 py-2 text-sm font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800">Bootstrap</a>
+            <a href="https://greeshma-sree.github.io/restarunt/" target="_blank" 
+               class="px-4 py-2 text-sm font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+   <section id="skills" class="bg-zinc-950 py-16 px-6">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center max-w-6xl mx-auto">
+    
+    <!-- Left Column: Skills -->
+    <div>
+      <h1 class="text-blue-600 mb-10 text-center md:text-right text-4xl md:text-5xl font-bold">MY SKILLS</h1>
+      
+      <!-- Skill 1 -->
+      <div class="mb-6">
+        <div class="flex justify-between mb-1">
+          <span class="text-base font-medium text-blue-600">HTML</span>
+          <span class="text-sm text-blue-600">90%</span>
+        </div>
+        <div class="w-full bg-gray-700 rounded-full h-3">
+          <div class="bg-blue-500 h-3 rounded-full" style="width: 90%"></div>
+        </div>
+      </div>
+
+      <!-- Skill 2 -->
+      <div class="mb-6">
+        <div class="flex justify-between mb-1">
+          <span class="text-base font-medium text-blue-600">CSS</span>
+          <span class="text-sm text-blue-600">80%</span>
+        </div>
+        <div class="w-full bg-gray-700 rounded-full h-3">
+          <div class="bg-green-500 h-3 rounded-full" style="width: 80%"></div>
+        </div>
+      </div>
+
+      <!-- Skill 3 -->
+      <div class="mb-6">
+        <div class="flex justify-between mb-1">
+          <span class="text-base font-medium text-blue-600">Bootstrap</span>
+          <span class="text-sm text-blue-600">80%</span>
+        </div>
+        <div class="w-full bg-gray-700 rounded-full h-3">
+          <div class="bg-pink-500 h-3 rounded-full" style="width: 80%"></div>
+        </div>
+      </div>
+
+      <!-- Skill 4 -->
+      <div class="mb-6">
+        <div class="flex justify-between mb-1">
+          <span class="text-base font-medium text-blue-600">JavaScript</span>
+          <span class="text-sm text-blue-600">70%</span>
+        </div>
+        <div class="w-full bg-gray-700 rounded-full h-3">
+          <div class="bg-yellow-500 h-3 rounded-full" style="width: 70%"></div>
+        </div>
+      </div>
+
+      <!-- Skill 5 -->
+      <div class="mb-6">
+        <div class="flex justify-between mb-1">
+          <span class="text-base font-medium text-blue-600">Tailwind CSS</span>
+          <span class="text-sm text-blue-600">80%</span>
+        </div>
+        <div class="w-full bg-gray-700 rounded-full h-3">
+          <div class="bg-purple-500 h-3 rounded-full" style="width: 80%"></div>
+        </div>
+      </div>
+
+      <!-- Skill 6 -->
+      <div class="mb-6">
+        <div class="flex justify-between mb-1">
+          <span class="text-base font-medium text-blue-600">Figma</span>
+          <span class="text-sm text-blue-600">85%</span>
+        </div>
+        <div class="w-full bg-gray-700 rounded-full h-3">
+          <div class="bg-lime-500 h-3 rounded-full" style="width: 85%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Image -->
+    <div class="flex justify-center md:justify-start">
+      <img 
+        src="https://t3.ftcdn.net/jpg/02/67/25/64/360_F_267256449_9zyyZVvLDI2CiNeuMAmMWGwDUXU9ZehZ.jpg" 
+        alt="skills illustration" 
+        class="rounded-full object-cover w-48 h-48 md:w-80 md:h-80 shadow-lg"
+      >
+    </div>
+  </div>
+</section>
+
+<section id="footer" class="bg-gray-800 text-white py-10">
+  <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+    
+    <!-- About -->
+    <div>
+      <h1 class="text-blue-600 text-3xl mb-4">GET IN TOUCH</h1>
+      <h2 class="text-lg font-semibold">Greeshma Jayan</h2>
+      <p class="text-gray-300">I am a web developer</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <h2 class="text-xl mb-4">Quick Links</h2>
+      <ul class="space-y-2">
+        <li><a href="./index.html" class="hover:text-blue-400">Home</a></li>
+        <li><a href="./index.html" class="hover:text-blue-400">About</a></li>
+        <li><a href="./index.html" class="hover:text-blue-400">Projects</a></li>
+        <li><a href="./index.html" class="hover:text-blue-400">Skills</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <h2 class="text-xl mb-4">Contact</h2>
+      <ul class="space-y-2">
+        <li><i class="fa-solid fa-envelope text-blue-400"></i> greeshmajayan17@gmail.com</li>
+        <li><i class="fa-solid fa-phone text-blue-400"></i> 9846047326</li>
+      </ul>
+    </div>
+
+    <!-- Map -->
+    <div class="w-full h-64 md:h-auto">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3938.3855156623326!2d76.73269117478297!3d9.209770790858974!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b0613f8280da2e9%3A0xb8917885316b180b!2sOripurathu%20Bagavathi%20Temple%20Thattayil!5e0!3m2!1sen!2sin!4v1755452280230!5m2!1sen!2sin"
+        class="w-full h-full rounded-lg"
+        style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="mt-10 text-center text-gray-400 text-sm">
+    © 2025 Greeshma Jayan. All Rights Reserved.
+  </div>
+</section>
+
+</body>
+
+</html>
